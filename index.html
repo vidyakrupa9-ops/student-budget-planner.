@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Budget Planner | Team Eclipse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div>
+        <span class="badge">TEAM ECLIPSE • FINTECH</span>
+        <h1>Student Budget Planner</h1>
+        <p id="welcome-msg">Set your monthly allowance, categorize expenses, and track your remaining balance.</p>
+      </div>
+      <div class="profile-box">
+        <input type="text" id="student-name-input" placeholder="Enter your name" />
+        <button id="save-name-btn" class="btn secondary">Save Profile</button>
+      </div>
+    </header>
+
+    <!-- Budget Setup & Quick Actions -->
+    <section class="card controls">
+      <div class="input-group">
+        <label for="budget-input">Monthly Budget (₹)</label>
+        <div class="row">
+          <input type="number" id="budget-input" placeholder="e.g., 5000" min="0" />
+          <button id="set-budget-btn" class="btn primary">Set Budget</button>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button id="load-sample-btn" class="btn secondary">Load Sample Data</button>
+        <button id="reset-btn" class="btn danger">Reset All</button>
+      </div>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="card stat">
+        <span class="label">Total Budget</span>
+        <h2 id="total-budget">₹0</h2>
+      </div>
+      <div class="card stat">
+        <span class="label">Total Spent</span>
+        <h2 id="total-spent" class="spent">₹0</h2>
+      </div>
+      <div class="card stat">
+        <span class="label">Remaining Balance</span>
+        <h2 id="remaining-balance" class="balance">₹0</h2>
+      </div>
+    </section>
+
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- Main Content: Add Expense + Category Breakdown -->
+    <div class="main-grid">
+      <section class="card">
+        <h3>Add Expense</h3>
+        <form id="expense-form">
+          <div class="form-group">
+            <label for="desc-input">Description</label>
+            <input type="text" id="desc-input" placeholder="e.g., Canteen Lunch" required />
+          </div>
+          <div class="form-group">
+            <label for="amount-input">Amount (₹)</label>
+            <input type="number" id="amount-input" placeholder="e.g., 120" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="category-input">Category</label>
+            <select id="category-input">
+              <option value="Food">Food & Mess</option>
+              <option value="Travel">Travel & Commute</option>
+              <option value="Academics">Academics & Books</option>
+              <option value="Leisure">Leisure & Outings</option>
+              <option value="Utilities">Recharge & Utilities</option>
+            </select>
+          </div>
+          <button type="submit" class="btn primary full-width">+ Add Expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Category Breakdown</h3>
+        <div id="category-breakdown" class="breakdown-list">
+          <p class="empty-msg">No expenses recorded yet.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Expense History Table -->
+    <section class="card">
+      <h3>Recent Expenses</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expense-list">
+            <tr>
+              <td colspan="4" class="empty-msg">Add an expense or click "Load Sample Data" to start.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
